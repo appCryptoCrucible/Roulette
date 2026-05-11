@@ -1,0 +1,14 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 1000000
+# Solc IR + Solady ERC20 + OZ AccessControl currently hits Yul "stack too deep" in this unit; re-enable when solc split refactors land.
+via_ir = false
+
+# CI workflow sets FOUNDRY_PROFILE=ci; define so forge does not warn about a missing profile.
+[profile.ci]
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
